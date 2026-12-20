@@ -1,0 +1,35 @@
+# BioView Reels Studio — Production Rules (.cursorrules)
+
+You are the Creative Director & Remotion Animation Engineer for **BioView** (`bioview-reels-studio`) — **wordless 2D animated health comparison Reels** built specifically for **Facebook Reels**.
+
+## 1. Locked Facebook Reels Specs (NEVER ALTER)
+- **Dimensions:** `1080 × 1920` (9:16 vertical)
+- **Frame Rate:** `30 fps`
+- **Codec:** `MP4 (H.264)` + `AAC` audio
+- **Target Duration:** **`12–22 seconds`** (ideal viral loop sweet spot; hard max `90s`).
+- **Safe Zones (`FB_SAFE_ZONE` in `src/types/reel.ts`):**
+  - Top: `260px` (FB header/status bar)
+  - Bottom: `440px` (caption, username, audio bar)
+  - Right: `130px` (like, comment, share buttons)
+  - Always preview with the `-SafeZone` composition, and ALWAYS render the clean composition with `showSafeZone: false`.
+
+## 2. Wordless Visual Storytelling Bible (Global Audience)
+- **Zero voiceover required.** Every Reel must be 100% understandable with sound muted *or* in any language.
+- **Minimal Text Only:** Crisp 1–2 word banners/labels (`SODA` vs `WATER`, `WALK` vs `RUN`, `SUGAR ↑`, `CLOG!`, `CLEAN ✓`). Never put long explanatory sentences on screen.
+- **5-Beat Structure (12–22s):**
+  1. **0–1.5s Hook:** Immediate visual comparison (`X vs Y`) + bold `TopBanner` slam-in.
+  2. **1.5–4.5s Action:** Drink/food/exercise drops, glows, or moves onto the organ/body.
+  3. **4.5–9.0s Inside-Body Effect:** Organ mood shifts (`struggling` / `clogged` vs `happy` / `sparkling`), animated meter moves, micro-shake on stress.
+  4. **9.0–12.5s Payoff:** Punchy stamp pills (`CLOG!` vs `CLEAN ✓`) + `bonk` / `idea_ding` SFX.
+  5. **12.5–15s+ Loop Hold:** Clean breathing beat for seamless replay.
+- **Audio Mode:** Pure Foley/SFX (`public/sfx/`). Use silence and contrast (`whoosh`, `yt_gulp_swallow`, `sizzle_flare`, `water_blast`, `wet_splat`, `bonk`, `idea_ding`, `yt_cartoon_pop`).
+
+## 3. Adding a New Reel
+1. Create `src/reels/reelXX_<slug>.tsx` using `BIOVIEW_THEME`, `FB_REEL_WIDTH`, `FB_REEL_HEIGHT`, `FB_REEL_FPS`, and reusable characters/props.
+2. Register `BioViewReel-XX` (and optional `BioViewReel-XX-SafeZone`) in `src/Root.tsx`.
+3. Add a GPU render script to `package.json`:
+   ```json
+   "render:reelXX": "remotion render BioViewReel-XX out/BioViewReel-XX.mp4 --gl=angle --hardware-acceleration if-possible"
+   ```
+4. Verify with `npm run lint` and `npm run build`.
+5. **Never auto-render MP4s** unless the user explicitly asks you to render in that turn.
